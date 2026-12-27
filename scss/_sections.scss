@@ -1,0 +1,2187 @@
+// =============================================================================
+// _sections.scss
+// Fluid sizing using rem, %, and aspect-ratio so elements scale naturally
+// across all screen sizes without repeating width/height per breakpoint.
+// Root html font-size scales in _default.scss (16px → 14px tablet → 13px mobile).
+// @include tablet (<= 1024px) and @include mobile (<= 768px) are kept inline
+// only where layout/structure actually changes.
+// =============================================================================
+
+// =============================================================================
+// 1. HEADER & NAVIGATION
+// =============================================================================
+.site-header {
+  position: relative;
+  background-color: $color-hero-bg;
+  border-bottom: 1px solid $color-hero-border;
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 5.5rem;
+  gap: 1.5rem;
+
+  @include tablet {
+    gap: 1rem;
+  }
+}
+
+.header-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 2.125rem;
+  flex: 1 1 0;
+  min-width: 0;
+
+  @include tablet {
+    gap: 0.9rem;
+  }
+
+  @include mobile {
+    display: none;
+  }
+
+  &.nav-right {
+    justify-content: flex-end;
+  }
+}
+
+.header-link {
+  position: relative;
+  font-family: $font-body;
+  font-size: 0.75rem;
+  font-weight: $fw-semibold;
+  line-height: 1;
+  color: $color-subtitle;
+  padding: 0.375rem 0;
+  white-space: nowrap;
+
+  &:hover,
+  &.active {
+    color: $color-primary;
+  }
+
+  &.active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.25rem;
+    height: 1.5px;
+    background-color: $color-primary;
+  }
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex: 0 0 auto;
+  min-width: 0;
+
+  img {
+    max-height: 2.75rem;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .brand-text {
+    font-size: 1.375rem;
+  }
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.125rem;
+  margin-left: 0.5rem;
+  flex-shrink: 0;
+
+  @include tablet {
+    gap: 0.65rem;
+    margin-left: 0.25rem;
+  }
+}
+
+.header-icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: $transition-base;
+
+  img {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  &:hover {
+    opacity: 0.75;
+  }
+
+  .cart-badge {
+    position: absolute;
+    top: -0.0625rem;
+    right: -0.1875rem;
+    min-width: 0.9375rem;
+    height: 0.9375rem;
+    padding: 0 0.25rem;
+    border-radius: $radius-circle;
+    background-color: $color-primary;
+    color: $color-white;
+    font-size: 0.5625rem;
+    font-weight: $fw-semibold;
+    line-height: 0.9375rem;
+    text-align: center;
+  }
+}
+
+.mobile-menu-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid $color-divider-dark;
+  border-radius: $radius-sm;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin: 0;
+
+  @include mobile {
+    display: inline-flex;
+  }
+
+  img {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .icon-close {
+    display: none;
+  }
+}
+
+// Pure CSS checkbox toggle (zero JS)
+.nav-toggle-check {
+  display: none;
+}
+
+// Collapsible mobile drawer (hidden on desktop)
+.mobile-nav-drawer {
+  display: none;
+  background-color: $color-white;
+  border-top: 1px solid $color-divider;
+  padding: 1.25rem 1.5rem 1.625rem;
+  box-shadow: $shadow-card;
+
+  .mobile-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    margin-bottom: 1.125rem;
+  }
+
+  .header-link {
+    display: inline-block;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+}
+
+.nav-toggle-check:checked ~ .mobile-nav-drawer {
+  display: block;
+}
+
+.site-header:has(.nav-toggle-check:checked) .mobile-menu-toggle {
+  .icon-open {
+    display: none;
+  }
+
+  .icon-close {
+    display: inline-block;
+  }
+}
+
+// =============================================================================
+// 2. HERO SECTION
+// =============================================================================
+.hero-section {
+  position: relative;
+  background-color: $color-hero-bg;
+  padding-top: 3rem;
+  padding-bottom: 0;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.hero-top-dash {
+  position: absolute;
+  top: 2.625rem;
+  left: 7%;
+  width: 1.375rem;
+  border-top: 2px solid $color-cta-dark;
+  border-radius: 2px;
+  opacity: 0.7;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 24%) minmax(0, 1fr) minmax(0, 25%);
+  align-items: center;
+  gap: 1.5rem;
+  max-width: $container-max;
+  margin: 0 auto;
+  padding: 0 1rem;
+
+  @include tablet {
+    gap: 1rem;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-bottom: 4.25rem;
+  }
+}
+
+// Left floating editorial vignettes
+.hero-col-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.75rem;
+  padding: 1.375rem 0 2.125rem;
+  min-width: 0;
+  z-index: 2;
+
+  @include mobile {
+    order: 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 0;
+  }
+}
+
+.hero-mini-card {
+  position: relative;
+  text-align: center;
+  width: 100%;
+  max-width: 12rem;
+  min-width: 0;
+
+  @include mobile {
+    flex: 1 1 8.5rem;
+    max-width: 11rem;
+  }
+
+  p {
+    font-size: 0.75rem;
+    line-height: 1.65;
+    color: $color-body-readable;
+  }
+
+  .oval-thumb {
+    width: 100%;
+    max-width: 7.75rem;
+    aspect-ratio: 124 / 228;
+    margin: 0 auto;
+    border-radius: $radius-pill;
+    overflow: hidden;
+    background-color: #e6dfd5;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .square-thumb-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 8.375rem;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto 0.875rem;
+  }
+
+  .square-thumb {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #ebe6de;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .mini-arrow-btn {
+    position: absolute;
+    right: -0.5rem;
+    bottom: -0.5rem;
+    width: 2.375rem;
+    height: 2.375rem;
+    border-radius: $radius-circle;
+    background-color: $color-cta-dark;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: $shadow-float;
+
+    img {
+      width: 0.875rem;
+      height: 0.875rem;
+    }
+
+    &:hover {
+      background-color: $color-primary;
+    }
+  }
+
+  .mini-caption {
+    font-family: $font-body;
+    font-size: 0.6875rem;
+    font-weight: $fw-semibold;
+    line-height: 1.45;
+    color: $color-black;
+    margin: 0;
+  }
+
+  &.mini-card-rose {
+    text-align: left;
+
+    @include mobile {
+      text-align: center;
+    }
+
+    .mini-caption {
+      max-width: 7rem;
+      margin-left: 0.5rem;
+
+      @include mobile {
+        margin: 0 auto;
+        max-width: 9rem;
+      }
+    }
+  }
+}
+
+// Center arch + crucifix visual
+.hero-col-center {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-width: 0;
+  width: 100%;
+  padding-top: 1.5rem;
+
+  @include mobile {
+    order: 1;
+    padding-top: 0.5rem;
+  }
+}
+
+.hero-arch-shape {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 82%;
+  max-width: 24.375rem;
+  aspect-ratio: 390 / 560;
+  background-color: $color-hero-arch;
+  border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+  z-index: 1;
+}
+
+.hero-main-figure {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 29.375rem;
+  aspect-ratio: 470 / 590;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  @include mobile {
+    max-width: 21rem;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+}
+
+// Right column statue + Spirituality Guide copy
+.hero-col-right {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2.25rem;
+  padding: 1.625rem 0 2.125rem;
+  min-width: 0;
+  width: 100%;
+  z-index: 2;
+
+  @include mobile {
+    order: 3;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+    padding: 0 0 1rem;
+  }
+}
+
+.hero-statue-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 11.5rem;
+  margin-left: 6%;
+
+  @include tablet {
+    margin-left: 0;
+  }
+
+  .hero-arc-label {
+    position: absolute;
+    top: -16%;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 180 / 100;
+    pointer-events: none;
+
+    @include mobile {
+      display: none;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    text {
+      font-family: $font-body;
+      font-size: 9px;
+      font-weight: $fw-semibold;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      fill: $color-subtitle;
+    }
+  }
+
+  .hero-statue-img {
+    width: 100%;
+    aspect-ratio: 184 / 224;
+    overflow: hidden;
+    background-color: #ebe6de;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+  }
+
+  .hero-play-btn {
+    position: absolute;
+    right: -0.375rem;
+    bottom: 10%;
+    width: 2.625rem;
+    height: 2.625rem;
+    border-radius: $radius-circle;
+    background-color: $color-primary;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid $color-hero-bg;
+    box-shadow: $shadow-float;
+
+    img {
+      width: 0.875rem;
+      height: 0.875rem;
+    }
+
+    &:hover {
+      background-color: $color-cta-dark;
+    }
+  }
+}
+
+.hero-guide-copy {
+  position: relative;
+  padding-left: 0.5rem;
+
+  @include mobile {
+    padding-left: 0;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -0.5rem;
+    right: 0.375rem;
+    width: 4.25rem;
+    aspect-ratio: 1 / 1;
+    border-radius: $radius-circle;
+    background-color: $color-hero-arch;
+    z-index: -1;
+    opacity: 0.85;
+
+    @include mobile {
+      display: none;
+    }
+  }
+
+  h3 {
+    font-family: $font-heading;
+    font-size: 1.75rem;
+    font-weight: $fw-medium;
+    line-height: 1.22;
+    color: $color-black;
+    margin-bottom: 0.875rem;
+  }
+
+  p {
+    font-size: 0.75rem;
+    line-height: 1.65;
+    color: $color-body-readable;
+    max-width: 16rem;
+
+    @include mobile {
+      margin: 0 auto;
+    }
+  }
+}
+
+// Floating Bottom Hero Stats Bar + Scroll Circle
+.hero-bottom-bar-wrap {
+  position: relative;
+  z-index: 4;
+  max-width: $hero-bar-max;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+
+  @include mobile {
+    padding: 0 1rem;
+  }
+}
+
+.hero-scroll-btn {
+  position: absolute;
+  top: -2.625rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5.25rem;
+  aspect-ratio: 1 / 1;
+  border-radius: $radius-circle;
+  background-color: $color-cta-dark;
+  color: $color-white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  font-size: 0.5625rem;
+  font-weight: $fw-semibold;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: $shadow-float;
+  z-index: 5;
+
+  img {
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-bottom: 0.0625rem;
+  }
+
+  &:hover {
+    background-color: $color-primary;
+    color: $color-white;
+  }
+}
+
+.hero-bottom-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+  background-color: $color-white;
+  padding: 3rem 3.5rem 2.375rem;
+  box-shadow: $shadow-hero-bar;
+
+  @include tablet {
+    grid-template-columns: minmax(0, auto) minmax(0, 1.3fr) minmax(0, auto);
+    padding: 2.75rem 1.75rem 2rem;
+    gap: 1.25rem;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 3.25rem 1.5rem 1.75rem;
+    gap: 1.25rem;
+  }
+}
+
+.hero-stat-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  @include mobile {
+    align-items: center;
+  }
+
+  .stat-number {
+    font-family: $font-heading;
+    font-size: 1.75rem;
+    font-weight: $fw-medium;
+    line-height: 1.15;
+    color: $color-black;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: $color-body-text;
+    letter-spacing: 0.02em;
+  }
+}
+
+.hero-stat-center {
+  text-align: center;
+
+  p {
+    font-size: 0.75rem;
+    line-height: 1.75;
+    color: $color-subtitle;
+    max-width: 26.25rem;
+    margin: 0 auto;
+  }
+}
+
+.hero-stat-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.875rem;
+  min-width: 0;
+
+  @include mobile {
+    justify-content: center;
+  }
+
+  .event-date-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5rem 1rem;
+    background-color: $color-gray-warm;
+    border-radius: $radius-xs;
+
+    .date-day {
+      font-family: $font-heading;
+      font-size: 1.75rem;
+      font-weight: $fw-medium;
+      line-height: 1;
+      color: $color-black;
+    }
+
+    .date-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+
+      .date-month {
+        font-size: 0.6875rem;
+        font-weight: $fw-semibold;
+        color: $color-primary;
+        text-transform: uppercase;
+      }
+
+      .date-year {
+        font-size: 0.625rem;
+        color: $color-body-text;
+      }
+    }
+  }
+
+  .next-event-thumb {
+    width: 2.75rem;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: $radius-xs;
+    background-color: $color-divider;
+    flex-shrink: 0;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+}
+
+// =============================================================================
+// 3. SECTION — "WE CALL FROM THE LORD" + PINK CALLOUT BANNER
+// =============================================================================
+.call-section {
+  position: relative;
+  padding: 5.5rem 0 4.25rem;
+  background-color: $color-white;
+  overflow: hidden;
+
+  .watermark-church-left {
+    left: -2%;
+    bottom: 18%;
+    width: 15%;
+    max-width: 13.75rem;
+  }
+}
+
+.call-images-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.125rem;
+  align-items: start;
+
+  @include mobile {
+    gap: 0.75rem;
+    margin-bottom: 1.75rem;
+  }
+}
+
+.call-img-card {
+  width: 100%;
+  overflow: hidden;
+  background-color: $color-gray-warm;
+
+  img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+
+  &.img-left {
+    margin-top: 8%;
+  }
+
+  &.img-right {
+    margin-top: 0;
+  }
+}
+
+.call-content {
+  padding-left: 8%;
+  padding-top: 1rem;
+
+  @include tablet {
+    padding-left: 0;
+  }
+
+  .section-heading {
+    margin-bottom: 1.25rem;
+  }
+
+  .call-intro {
+    font-size: 0.85rem;
+    line-height: 1.75;
+    color: $color-body-readable;
+    margin-bottom: 2rem;
+    max-width: 26rem;
+  }
+}
+
+.call-feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.625rem;
+}
+
+.call-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.125rem;
+
+  .feature-icon {
+    width: 2.5rem;
+    aspect-ratio: 1 / 1;
+    border-radius: $radius-circle;
+    background-color: $color-blush;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    img {
+      width: 1.125rem;
+      height: 1.125rem;
+    }
+  }
+
+  .feature-copy {
+    h5 {
+      margin: 0 0 0.375rem;
+      font-family: $font-body;
+      font-size: 0.9375rem;
+      font-weight: $fw-semibold;
+      color: $color-black;
+    }
+
+    p {
+      font-size: 0.8rem;
+      line-height: 1.65;
+      color: $color-body-readable;
+      max-width: 19.5rem;
+    }
+  }
+}
+
+// Inline Pink Callout Banner
+.callout-banner {
+  margin-top: 4rem;
+  background-color: $color-blush;
+  padding: 1.75rem 6%;
+  border-radius: $radius-xs;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+
+  @include mobile {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem 1.25rem;
+    margin-top: 2.5rem;
+  }
+
+  .btn-shrine-dark {
+    @include mobile {
+      width: 100%;
+    }
+  }
+}
+
+.callout-left {
+  display: flex;
+  align-items: center;
+  gap: 1.625rem;
+  min-width: 0;
+
+  @include tablet {
+    gap: 1.25rem;
+  }
+
+  @include mobile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
+
+.avatar-stack {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+
+  .avatar-item {
+    width: 2.75rem;
+    aspect-ratio: 1 / 1;
+    border-radius: $radius-circle;
+    border: 2px solid $color-white;
+    overflow: hidden;
+    margin-left: -0.75rem;
+    background-color: $color-divider;
+
+    &:first-child {
+      margin-left: 0;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+  }
+}
+
+.callout-divider {
+  width: 1px;
+  height: 2.625rem;
+  background-color: rgba(35, 37, 38, 0.14);
+  flex-shrink: 0;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.callout-message {
+  margin: 0;
+  font-family: $font-body;
+  font-size: 0.9375rem;
+  font-weight: $fw-semibold;
+  line-height: 1.6;
+  color: $color-black;
+  max-width: 22.5rem;
+}
+
+// =============================================================================
+// 4. SECTION — "FAITHFUL HEARTS, COMPASSIONATE HANDS"
+// =============================================================================
+.faithful-section {
+  position: relative;
+  padding: 5rem 0;
+  background-color: $color-white;
+  overflow: hidden;
+
+  .watermark-dove-right {
+    right: -3%;
+    top: 4%;
+    width: 18%;
+    max-width: 15rem;
+  }
+}
+
+.faithful-content {
+  padding-right: 8%;
+
+  @include tablet {
+    padding-right: 0;
+  }
+
+  @include mobile {
+    margin-bottom: 2rem;
+  }
+
+  .section-heading {
+    margin-bottom: 1.25rem;
+  }
+
+  .faithful-lead {
+    font-size: 0.85rem;
+    line-height: 1.75;
+    color: $color-body-readable;
+    margin-bottom: 1.625rem;
+    max-width: 27.5rem;
+  }
+}
+
+.faithful-quote-box {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.125rem;
+  max-width: 100%;
+  background-color: $color-white;
+  border: 1px solid $color-divider;
+  border-left: 3px solid $color-primary;
+  padding: 0.875rem 1.625rem;
+  margin-bottom: 1.5rem;
+  box-shadow: $shadow-subtle;
+
+  @include mobile {
+    width: 100%;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+  }
+
+  .quote-ref {
+    font-family: $font-body;
+    font-size: 0.8125rem;
+    font-weight: $fw-semibold;
+    color: $color-black;
+  }
+
+  .quote-sep {
+    width: 1px;
+    height: 1.125rem;
+    background-color: $color-divider-dark;
+  }
+
+  .quote-tag {
+    font-size: 0.75rem;
+    color: $color-body-readable;
+  }
+}
+
+.faithful-body {
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: $color-body-readable;
+  margin-bottom: 1.5rem;
+  max-width: 27rem;
+}
+
+.faithful-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.8rem;
+  font-weight: $fw-semibold;
+  color: $color-black;
+
+  img {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+.faithful-circle-wrap {
+  display: flex;
+  justify-content: flex-end;
+
+  @include mobile {
+    justify-content: center;
+  }
+}
+
+.faithful-circle-img {
+  width: 100%;
+  max-width: 26.875rem;
+  aspect-ratio: 1 / 1;
+  border-radius: $radius-circle;
+  overflow: hidden;
+  background-color: $color-gray-warm;
+  box-shadow: $shadow-subtle;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// =============================================================================
+// 5. SECTION — "UNLEASH YOUR POTENTIAL OF ABOUT US" (2x2 Asymmetrical Grid)
+// =============================================================================
+.about-section {
+  position: relative;
+  padding: 5rem 0 5.5rem;
+  background-color: $color-white;
+  overflow: hidden;
+
+  .watermark-window-left {
+    left: 2%;
+    top: 5%;
+    width: 14%;
+    max-width: 12rem;
+  }
+}
+
+.about-top-row {
+  margin-bottom: 2.625rem;
+}
+
+.about-img-chapel {
+  width: 100%;
+  max-width: 29.375rem;
+  overflow: hidden;
+  background-color: $color-gray-warm;
+
+  @include mobile {
+    margin-bottom: 1.5rem;
+  }
+
+  img {
+    width: 100%;
+    aspect-ratio: 47 / 36;
+    object-fit: cover;
+  }
+}
+
+.about-heading-col {
+  padding-left: 8%;
+  padding-top: 1.5rem;
+
+  @include tablet {
+    padding-left: 0;
+    padding-top: 0;
+  }
+
+  .section-heading {
+    margin-bottom: 1.125rem;
+  }
+
+  p {
+    font-size: 0.85rem;
+    line-height: 1.75;
+    color: $color-body-readable;
+    max-width: 26.25rem;
+  }
+}
+
+.about-bottom-copy {
+  padding-right: 8%;
+  padding-top: 0.625rem;
+
+  @include tablet {
+    padding-right: 0;
+  }
+
+  @include mobile {
+    margin-bottom: 1.75rem;
+  }
+
+  p {
+    font-size: 0.85rem;
+    line-height: 1.75;
+    color: $color-body-readable;
+    margin-bottom: 1.75rem;
+    max-width: 27.5rem;
+  }
+}
+
+.about-img-chalice {
+  width: 100%;
+  max-width: 31.25rem;
+  margin-left: auto;
+  overflow: hidden;
+  background-color: $color-gray-warm;
+
+  img {
+    width: 100%;
+    aspect-ratio: 50 / 33;
+    object-fit: cover;
+  }
+}
+
+// =============================================================================
+// 6. SECTION — "YOUR INTRODUCTION TO OUR MISSION" (4-Column Cards)
+// =============================================================================
+.mission-section {
+  position: relative;
+  padding: 4.75rem 0 5.25rem;
+  background-color: $color-white;
+  overflow: hidden;
+
+  .watermark-tilt-right {
+    right: -2%;
+    bottom: 8%;
+    width: 13%;
+    max-width: 10.625rem;
+    transform: rotate(-16deg);
+  }
+}
+
+.mission-card {
+  position: relative;
+  height: 100%;
+  padding: 2.5rem 1.625rem 2.125rem;
+  text-align: center;
+  border-radius: $radius-lg;
+  background-color: $color-white;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: $transition-base;
+
+  @include mobile {
+    border-color: #f2efef;
+  }
+
+  .mission-icon {
+    width: 3.25rem;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto 1.375rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      width: 2.125rem;
+      height: 2.125rem;
+    }
+  }
+
+  .mission-title {
+    margin: 0 0 0.75rem;
+    font-family: $font-body;
+    font-size: 1rem;
+    font-weight: $fw-semibold;
+    color: $color-black;
+  }
+
+  .mission-desc {
+    font-size: 0.8rem;
+    line-height: 1.65;
+    color: $color-body-readable;
+    margin-bottom: 1.375rem;
+  }
+
+  .mission-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    font-size: 0.75rem;
+    font-weight: $fw-semibold;
+    color: $color-body-text;
+    transition: $transition-base;
+
+    .ui-icon-arrow {
+      width: 0.8125rem;
+      height: 0.8125rem;
+    }
+
+    .link-label {
+      display: none;
+    }
+  }
+
+  &:hover,
+  &.active {
+    background-color: $color-blush;
+
+    @include mobile {
+      border-color: transparent;
+    }
+
+    .mission-link {
+      color: $color-primary;
+
+      .link-label {
+        display: inline;
+      }
+    }
+  }
+}
+
+// =============================================================================
+// 7. SECTION — "GROWING STRONGER IN GOD'S OUR WORK"
+// =============================================================================
+.work-section {
+  position: relative;
+  padding: 5.25rem 0 3.75rem;
+  background-color: $color-white;
+  overflow: hidden;
+
+  .watermark-pillar-left {
+    left: -2%;
+    top: 20%;
+    width: 18%;
+    max-width: 15rem;
+  }
+}
+
+.work-content {
+  padding-right: 7%;
+  padding-top: 1.5rem;
+
+  @include tablet {
+    padding-right: 0;
+    padding-top: 0;
+  }
+
+  @include mobile {
+    margin-bottom: 2rem;
+  }
+
+  .section-heading {
+    margin-bottom: 1.25rem;
+  }
+
+  .work-intro {
+    font-size: 0.85rem;
+    line-height: 1.75;
+    color: $color-body-readable;
+    margin-bottom: 1.5rem;
+    max-width: 26.25rem;
+  }
+}
+
+.work-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2.125rem;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.8125rem;
+    color: $color-subtitle;
+
+    img {
+      width: 0.875rem;
+      height: 0.875rem;
+      flex-shrink: 0;
+    }
+  }
+}
+
+.work-images-stagger {
+  display: grid;
+  grid-template-columns: 44% 1fr;
+  gap: 4%;
+  align-items: start;
+}
+
+.work-img-small {
+  margin-top: 68%;
+  overflow: hidden;
+  background-color: $color-gray-warm;
+
+  @include mobile {
+    margin-top: 38%;
+  }
+
+  img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+}
+
+.work-img-tall {
+  overflow: hidden;
+  background-color: $color-gray-warm;
+
+  img {
+    width: 100%;
+    aspect-ratio: 3 / 4.2;
+    object-fit: cover;
+  }
+}
+
+// Centered subtle decorative crest watermark between Work & Members
+.section-crest-divider {
+  display: flex;
+  justify-content: center;
+  padding: 1.75rem 0 0.375rem;
+  pointer-events: none;
+
+  img {
+    width: 22%;
+    max-width: 11.25rem;
+    opacity: 0.25;
+    object-fit: contain;
+  }
+}
+
+// =============================================================================
+// 8. SECTION — "FEEL GOD CLOSER TO YOUR MEMBERS" (Clergy / Team Grid)
+// =============================================================================
+.members-section {
+  position: relative;
+  padding: 3.125rem 0 4.375rem;
+  background-color: $color-white;
+  overflow-x: clip;
+}
+
+.member-card {
+  text-align: center;
+
+  .member-avatar {
+    width: 100%;
+    max-width: 14.375rem;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto 1.25rem;
+    border-radius: $radius-circle;
+    overflow: hidden;
+    background-color: $color-gray-warm;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.35s ease;
+    }
+  }
+
+  &:hover .member-avatar img {
+    transform: scale(1.04);
+  }
+}
+
+.member-meta-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: left;
+  max-width: 100%;
+  min-width: 0;
+
+  @include mobile {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+  }
+
+  .member-share-btn {
+    width: 2.125rem;
+    aspect-ratio: 1 / 1;
+    border-radius: $radius-circle;
+    border: 1px solid $color-divider;
+    background-color: $color-white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: $transition-base;
+
+    img {
+      width: 0.75rem;
+      height: 0.75rem;
+    }
+
+    &:hover,
+    &.active {
+      background-color: $color-primary;
+      border-color: $color-primary;
+    }
+  }
+
+  .member-name {
+    margin: 0 0 0.125rem;
+    font-family: $font-body;
+    font-size: 0.875rem;
+    font-weight: $fw-semibold;
+    color: $color-black;
+    line-height: 1.3;
+    overflow-wrap: break-word;
+  }
+
+  .member-role {
+    margin: 0;
+    font-size: 0.72rem;
+    color: $color-body-text;
+    line-height: 1.3;
+    overflow-wrap: break-word;
+  }
+}
+
+.members-cta-line {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 3.25rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background-color: $color-divider;
+    z-index: 0;
+  }
+
+  .btn-shrine-dark {
+    position: relative;
+    z-index: 1;
+    padding-left: 2.375rem;
+    padding-right: 2.375rem;
+  }
+}
+
+.members-bottom-watermark {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.875rem;
+  pointer-events: none;
+
+  img {
+    width: 24%;
+    max-width: 13.125rem;
+    opacity: 0.24;
+    object-fit: contain;
+  }
+}
+
+// =============================================================================
+// 9. SECTION — "SEE OUR ALL EVENTS"
+// =============================================================================
+.events-section {
+  position: relative;
+  padding: 3.75rem 0 5.25rem;
+  background-color: $color-white;
+  overflow: hidden;
+
+  // Signature left blush accent panel matching Figma
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 22%;
+    width: 22%;
+    height: 46%;
+    background-color: $color-blush-pale;
+    z-index: 0;
+
+    @include mobile {
+      display: none;
+    }
+  }
+}
+
+.events-track-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.event-card {
+  display: grid;
+  grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+  background-color: $color-white;
+  border: 1px solid #f0efef;
+  box-shadow: $shadow-subtle;
+  height: 100%;
+  overflow: hidden;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+
+  .event-img {
+    height: 100%;
+    min-width: 0;
+    background-color: $color-gray-warm;
+
+    @include mobile {
+      aspect-ratio: 16 / 10;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+  }
+
+  .event-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 1.75rem 1.625rem;
+  }
+
+  .event-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 0.875rem;
+
+    span {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      line-height: 1.45;
+      color: $color-body-readable;
+      overflow-wrap: break-word;
+
+      img {
+        width: 0.8125rem;
+        height: 0.8125rem;
+        margin-top: 0.125rem;
+      }
+    }
+  }
+
+  .event-title {
+    margin: 0 0 0.75rem;
+    font-family: $font-heading;
+    font-size: 1.25rem;
+    font-weight: $fw-medium;
+    line-height: 1.4;
+    color: $color-black;
+  }
+
+  .event-excerpt {
+    font-size: 0.8rem;
+    line-height: 1.65;
+    color: $color-body-readable;
+    margin-bottom: 1.375rem;
+  }
+
+  .btn-shrine-dark {
+    align-self: flex-start;
+  }
+}
+
+.events-slide-group {
+  display: none;
+
+  &.is-active {
+    display: flex;
+  }
+}
+
+.events-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.875rem;
+  margin-top: 2.625rem;
+  position: relative;
+  z-index: 1;
+
+  .event-dot {
+    width: 0.625rem;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    border-radius: $radius-circle;
+    border: none;
+    background-color: $color-divider-dark;
+    cursor: pointer;
+    transition: $transition-base;
+
+    &.active {
+      width: 1.5rem;
+      background-color: $color-primary;
+      box-shadow: 0 0 0 0.375rem $color-primary-soft;
+    }
+  }
+}
+
+// =============================================================================
+// 10. SECTION — "OUR LATEST ARTICLES" + NEWSLETTER BOX
+// =============================================================================
+.articles-section {
+  position: relative;
+  padding: 4rem 0 5.75rem;
+  background-color: $color-white;
+  overflow: hidden;
+
+  .watermark-card-left {
+    left: -1.5%;
+    top: 32%;
+    width: 10%;
+    max-width: 7.5rem;
+    transform: rotate(-14deg);
+  }
+
+  .watermark-card-right {
+    right: -2%;
+    top: 46%;
+    width: 13%;
+    max-width: 10.3125rem;
+    transform: rotate(12deg);
+  }
+}
+
+.articles-featured-row {
+  margin-bottom: 2.125rem;
+}
+
+.featured-article-card {
+  position: relative;
+  height: 100%;
+  min-height: 22rem;
+  overflow: hidden;
+  border-radius: $radius-sm;
+  background-color: $color-gray-warm;
+  display: flex;
+  align-items: stretch;
+
+  @include mobile {
+    min-height: auto;
+    height: auto;
+    margin-bottom: 1.5rem;
+    flex-direction: column;
+  }
+
+  > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    @include mobile {
+      position: static;
+      aspect-ratio: 16 / 10;
+      height: auto;
+    }
+  }
+
+  .featured-overlay-box {
+    position: relative;
+    z-index: 1;
+    margin: 1.625rem;
+    width: 48%;
+    max-width: 18.125rem;
+    background-color: $color-white;
+    padding: 1.75rem 1.625rem;
+    border-radius: $radius-sm;
+    box-shadow: $shadow-card;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    @include mobile {
+      margin: 0;
+      width: 100%;
+      max-width: none;
+      border-radius: 0;
+      box-shadow: none;
+      border: 1px solid #ececec;
+      border-top: none;
+    }
+
+    .article-date {
+      font-size: 0.6875rem;
+      font-weight: $fw-semibold;
+      color: $color-body-text;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.625rem;
+    }
+
+    h4 {
+      margin: 0 0 0.75rem;
+      font-family: $font-heading;
+      font-size: 1.3125rem;
+      font-weight: $fw-medium;
+      line-height: 1.38;
+      color: $color-black;
+    }
+
+    p {
+      font-size: 0.75rem;
+      line-height: 1.65;
+      color: $color-body-readable;
+      margin-bottom: 1.125rem;
+    }
+
+    .read-more-link {
+      font-size: 0.75rem;
+      font-weight: $fw-semibold;
+      color: $color-primary;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+
+      img {
+        width: 0.8125rem;
+        height: 0.8125rem;
+      }
+
+      &:hover {
+        color: $color-cta-dark;
+      }
+    }
+  }
+}
+
+.subscribe-card {
+  height: 100%;
+  background-color: $color-white;
+  border: 1px solid #e9e9e9;
+  border-radius: $radius-sm;
+  padding: 2.125rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  h4 {
+    margin: 0 0 0.625rem;
+    font-family: $font-body;
+    font-size: 1.125rem;
+    font-weight: $fw-semibold;
+    line-height: 1.45;
+    color: $color-black;
+  }
+
+  .subscribe-desc {
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: $color-body-readable;
+    margin-bottom: 1.375rem;
+  }
+
+  .subscribe-input {
+    width: 100%;
+    height: 2.75rem;
+    padding: 0 1rem;
+    border: 1px solid $color-divider;
+    border-radius: $radius-xs;
+    font-size: 0.8rem;
+    color: $color-black;
+    background-color: $color-white;
+    margin-bottom: 1rem;
+    outline: none;
+    transition: $transition-base;
+
+    &:focus {
+      border-color: $color-primary;
+    }
+
+    &::placeholder {
+      color: $color-body-text;
+    }
+  }
+
+  .btn-shrine-dark {
+    align-self: flex-start;
+    margin-bottom: 1rem;
+  }
+
+  .subscribe-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.6875rem;
+    line-height: 1.45;
+    color: $color-body-text;
+
+    input[type='checkbox'] {
+      margin-top: 0.125rem;
+      accent-color: $color-primary;
+    }
+  }
+}
+
+// 3-Column Standard Article Cards
+.article-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  .article-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: $color-gray-warm;
+    margin-bottom: 1.125rem;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+  }
+
+  &:hover .article-thumb img {
+    transform: scale(1.04);
+  }
+
+  .article-title {
+    margin: 0 0 0.625rem;
+    font-family: $font-heading;
+    font-size: 1.125rem;
+    font-weight: $fw-medium;
+    line-height: 1.4;
+    color: $color-black;
+  }
+
+  .article-excerpt {
+    font-size: 0.8rem;
+    line-height: 1.65;
+    color: $color-body-readable;
+    margin-bottom: 1.125rem;
+    flex-grow: 1;
+  }
+
+  .article-author {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+
+    img {
+      width: 1.75rem;
+      aspect-ratio: 1 / 1;
+      border-radius: $radius-circle;
+      object-fit: cover;
+      object-position: top;
+      background-color: $color-divider;
+    }
+
+    span {
+      font-size: 0.72rem;
+      font-weight: $fw-medium;
+      color: $color-subtitle;
+    }
+  }
+}
+
+.articles-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 2.625rem;
+
+  @include mobile {
+    justify-content: center;
+    margin-top: 1.875rem;
+  }
+
+  .page-btn {
+    width: 1.875rem;
+    aspect-ratio: 1 / 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: $radius-xs;
+    background-color: transparent;
+    color: $color-subtitle;
+    font-size: 0.75rem;
+    font-weight: $fw-semibold;
+    cursor: pointer;
+    transition: $transition-base;
+
+    img {
+      width: 0.75rem;
+      height: 0.75rem;
+    }
+
+    &:hover {
+      color: $color-primary;
+      border-color: $color-divider;
+    }
+
+    &.active {
+      background-color: $color-primary;
+      color: $color-white;
+    }
+  }
+}
+
+// =============================================================================
+// 11. FOOTER
+// =============================================================================
+.site-footer {
+  position: relative;
+  background-color: $color-footer-bg;
+  background-image: radial-gradient(
+    circle at 92% 65%,
+    $color-footer-glow 0%,
+    rgba(24, 25, 27, 0) 44%
+  );
+  color: $color-footer-text;
+  padding: 4.25rem 0 2rem;
+  overflow: hidden;
+
+  .footer-cross-watermark {
+    position: absolute;
+    right: 6%;
+    bottom: 5%;
+    width: 14%;
+    max-width: 12rem;
+    opacity: 0.14;
+    pointer-events: none;
+
+    @include mobile {
+      display: none;
+    }
+  }
+}
+
+.footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: 2.375rem;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid $color-footer-border;
+  position: relative;
+  z-index: 1;
+
+  @include mobile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 1.625rem;
+    margin-bottom: 2rem;
+  }
+
+  .brand-logo {
+    .brand-mark {
+      width: 2.125rem;
+      aspect-ratio: 1 / 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: $radius-circle;
+      border: 1px solid $color-primary;
+      background-color: $color-primary;
+
+      img {
+        width: 1rem;
+        height: 1rem;
+      }
+    }
+
+    .brand-text {
+      color: $color-white;
+    }
+  }
+
+  .footer-top-text {
+    max-width: 26.25rem;
+    font-size: 0.75rem;
+    line-height: 1.65;
+    color: $color-footer-text;
+    margin: 0;
+    overflow-wrap: break-word;
+  }
+}
+
+.footer-main {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 3rem;
+
+  @include mobile {
+    padding-bottom: 1.75rem;
+  }
+}
+
+.footer-col-title {
+  margin: 0 0 1.375rem;
+  font-family: $font-body;
+  font-size: 0.8125rem;
+  font-weight: $fw-semibold;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $color-white;
+
+  @include mobile {
+    margin-bottom: 0.875rem;
+  }
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  a,
+  span {
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: $color-footer-text;
+    overflow-wrap: anywhere;
+    transition: $transition-base;
+  }
+
+  a:hover {
+    color: $color-primary-light;
+    padding-left: 0.25rem;
+  }
+}
+
+.footer-newsletter-desc {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: $color-footer-text;
+  margin-bottom: 1.125rem;
+  max-width: 100%;
+}
+
+.footer-newsletter-input {
+  width: 100%;
+  height: 2.625rem;
+  padding: 0 0.875rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: $radius-xs;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: $color-white;
+  font-size: 0.8rem;
+  margin-bottom: 0.875rem;
+  outline: none;
+  transition: $transition-base;
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  &:focus {
+    border-color: $color-primary;
+  }
+}
+
+.footer-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.125rem;
+  padding-top: 1.625rem;
+  border-top: 1px solid $color-footer-border;
+
+  @include mobile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.72rem;
+    color: $color-footer-text;
+  }
+}
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+
+  a {
+    width: 1.75rem;
+    aspect-ratio: 1 / 1;
+    border-radius: $radius-circle;
+    background-color: rgba(255, 255, 255, 0.06);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: $transition-base;
+
+    img {
+      width: 0.8125rem;
+      height: 0.8125rem;
+    }
+
+    &:hover {
+      background-color: $color-primary;
+    }
+  }
+}

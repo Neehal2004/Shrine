@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shrine — Church &amp; Faith Community</title>
+
+  <!-- Google Fonts: Playfair Display & Poppins (from 02 Typography spec) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Basic Bootstrap 5.3 CSS (grid & responsive spacing utilities only) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+
+  <!-- Compiled Project Stylesheet (from scss/main.scss) -->
+  <link rel="stylesheet" href="scss/main.css" />
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- 1. HEADER / NAVIGATION                                                -->
+  <!-- ===================================================================== -->
+  <header class="site-header" id="top">
+    <div class="shrine-container">
+      <div class="header-inner">
+        <!-- Left Navigation Links -->
+        <nav class="header-nav-group nav-left" aria-label="Primary left navigation">
+          <a href="#top" class="header-link active">Home</a>
+          <a href="#about" class="header-link">About</a>
+          <a href="#events" class="header-link">Events</a>
+          <a href="#mission" class="header-link">Ministry</a>
+        </nav>
+
+        <!-- Center Brand Logo -->
+        <a href="#top" class="brand-logo" aria-label="Shrine Home">
+          <img src="assets/images/LOGO.png" alt="Shrine logo" />
+        </a>
+
+        <!-- Right Navigation Links + Utility Icons -->
+        <div class="header-nav-group nav-right">
+          <a href="#articles" class="header-link">Blog</a>
+          <a href="#footer" class="header-link">Contact</a>
+          <div class="header-actions">
+            <button type="button" class="header-icon-btn" aria-label="Search">
+              <img src="assets/images/Search.png" alt="Search" class="ui-icon" />
+            </button>
+            <button type="button" class="header-icon-btn" aria-label="Cart">
+              <img src="assets/images/Bag.png" alt="Cart" class="ui-icon" />
+              <!-- <span class="cart-badge">2</span> -->
+            </button>
+          </div>
+        </div>
+
+        <!-- Pure CSS Mobile Menu Toggle (no JS) -->
+        <label
+          for="navToggle"
+          class="mobile-menu-toggle"
+          aria-label="Toggle navigation menu"
+        >
+          <img src="assets/images/icon-menu.png" alt="Open menu" class="ui-icon icon-open" />
+          <img src="assets/images/icon-close.png" alt="Close menu" class="ui-icon icon-close" />
+        </label>
+      </div>
+    </div>
+
+    <input type="checkbox" id="navToggle" class="nav-toggle-check" aria-hidden="true" />
+
+    <!-- Collapsible Mobile Drawer -->
+    <div class="mobile-nav-drawer">
+      <nav class="mobile-nav-list" aria-label="Mobile navigation">
+        <a href="#top" class="header-link active">Home</a>
+        <a href="#about" class="header-link">About</a>
+        <a href="#events" class="header-link">Events</a>
+        <a href="#mission" class="header-link">Ministry</a>
+        <a href="#articles" class="header-link">Blog</a>
+        <a href="#footer" class="header-link">Contact</a>
+      </nav>
+      <a href="#callout" class="btn-shrine-dark btn-sm w-100">Donate Now</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =================================================================== -->
+    <!-- 2. HERO SECTION                                                     -->
+    <!-- =================================================================== -->
+    <section class="hero-section">
+      <span class="hero-top-dash" aria-hidden="true"></span>
+
+      <div class="hero-grid">
+        <!-- Left Floating Vignettes -->
+        <div class="hero-col-left">
+          <div class="hero-mini-card">
+            <div class="oval-thumb">
+              <img  src="assets/images/ovalimg.png"  />
+            </div>
+            <p class="mini-caption">Energize Your Life</p>
+            <p class>Long established fact that</p>
+          </div>
+
+          <div class="hero-mini-card mini-card-rose">
+            <div class="square-thumb-wrap">
+              <div class="square-thumb">
+                <img src="assets/images/hero-rose.png" alt="Pink rose symbol of devotion" />
+              </div>
+              <a href="#about" class="mini-arrow-btn" aria-label="Explore devotion">
+                <img src="assets/images/icon-arrow-up-right.png" alt="" class="ui-icon" />
+              </a>
+            </div>
+            <p class="mini-caption">Love God with all your heart</p>
+          </div>
+        </div>
+
+        <!-- Center Arch & Main Crucifix -->
+        <div class="hero-col-center">
+          <div class="hero-arch-shape" aria-hidden="true"></div>
+          <div class="hero-main-figure">
+            <img src="assets/images/hero-crucifix.png" alt="Carved wooden crucifix" />
+          </div>
+        </div>
+
+        <!-- Right Statue & Spirituality Guide Copy -->
+        <div class="hero-col-right">
+          <div class="hero-statue-wrap">
+            <div class="hero-arc-label" aria-hidden="true">
+              <svg viewBox="0 0 180 100">
+                <defs>
+                  <path id="heroArcPath" d="M 10 85 A 85 85 0 0 1 155 18" />
+                </defs>
+                <text>
+                  <textPath href="#heroArcPath" startOffset="6%">
+                    WATCH PRAYER VIDEO •
+                  </textPath>
+                </text>
+              </svg>
+            </div>
+            <div class="hero-statue-img">
+              <img src="assets/images/hero-mary.png" alt="Statue of the Virgin Mary" />
+            </div>
+            <a href="#events" class="hero-play-btn" aria-label="Play welcome video">
+              <img src="assets/images/icon-play.png" alt="" class="ui-icon" />
+            </a>
+          </div>
+
+          <div class="hero-guide-copy">
+            <h3>Spirituality<br />Guide</h3>
+            <p>
+              Discover peaceful prayer, Sunday fellowship, and timeless scripture
+              guidance for your daily walk in grace and hope.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overlapping Bottom White Info Bar + Circular Scroll Button -->
+      <div class="hero-bottom-bar-wrap">
+        <a href="#call-section" class="hero-scroll-btn" aria-label="Scroll to next section">
+          <img src="assets/images/icon-chevron-down.png" alt="" class="ui-icon" />
+          <span>Scroll</span>
+        </a>
+
+        <div class="hero-bottom-bar">
+          <div class="hero-stat-left">
+            <span class="stat-number">5,000+</span>
+            <span class="stat-label">Active Members</span>
+          </div>
+
+          <div class="hero-stat-center">
+            <p>
+              “For where two or three gather in my name, there am I with them.”
+              Join our loving parish family for worship, prayer, and service every week.
+            </p>
+          </div>
+
+          <div class="hero-stat-right">
+            <div class="event-date-box">
+              <span class="date-day">23</span>
+              <span class="date-meta">
+                <span class="date-month">May</span>
+                <span class="date-year">Sunday Mass</span>
+              </span>
+            </div>
+            <div class="next-event-thumb">
+              <img src="assets/images/hero-event-thumb.png" alt="Sunday Mass preview" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. SECTION — "WE CALL FROM THE LORD" + PINK CALLOUT BANNER          -->
+    <!-- =================================================================== -->
+    <section class="call-section" id="call-section">
+      <img
+        src="assets/images/watermark-church.png"
+        alt=""
+        aria-hidden="true"
+        class="section-watermark watermark-church-left"
+      />
+
+      <div class="shrine-container section-inner">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6">
+            <div class="call-images-wrap">
+              <div class="call-img-card img-left">
+                <img src="assets/images/call-cathedral.png" alt="Gothic cathedral facade" />
+              </div>
+              <div class="call-img-card img-right">
+                <img src="assets/images/call-mary.png" alt="Statue of Our Lady of Fatima" />
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="call-content">
+              <h2 class="section-heading has-accent">
+                We Call From<br />The Lord
+              </h2>
+              <p class="call-intro">
+                Our parish stands as a quiet sanctuary of prayer, liturgy, and compassionate
+                service—welcoming every heart seeking truth and lasting peace.
+              </p>
+
+              <div class="call-feature-list">
+                <div class="call-feature-item">
+                  <span class="feature-icon">
+                    <img src="assets/images/icon-call-1.png" alt="" class="ui-icon" />
+                  </span>
+                  <div class="feature-copy">
+                    <h5>Pray With Faith and Devotion</h5>
+                    <p>
+                      Daily morning prayer, sacred Mass, and peaceful adoration open to
+                      everyone seeking strength and renewal.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="call-feature-item">
+                  <span class="feature-icon">
+                    <img src="assets/images/icon-call-2.png" alt="" class="ui-icon" />
+                  </span>
+                  <div class="feature-copy">
+                    <h5>Join Our Community Service</h5>
+                    <p>
+                      Serve local families together through food outreach, youth guidance,
+                      and parish charity initiatives.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inline Pink Callout Banner -->
+        <div class="callout-banner" id="callout">
+          <div class="callout-left">
+            <div class="avatar-stack">
+              <span class="avatar-item">
+                <img src="assets/images/avatar-1.png" alt="Community member 1" />
+              </span>
+              <span class="avatar-item">
+                <img src="assets/images/avatar-2.png" alt="Community member 2" />
+              </span>
+              <span class="avatar-item">
+                <img src="assets/images/avatar-3.png" alt="Community member 3" />
+              </span>
+              <span class="avatar-item">
+                <img src="assets/images/avatar-4.png" alt="Community member 4" />
+              </span>
+            </div>
+            <span class="callout-divider" aria-hidden="true"></span>
+            <p class="callout-message">
+              To Bring Religion To Life, We Are Here With You
+            </p>
+          </div>
+          <a href="#footer" class="btn-shrine-dark">Donate</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. SECTION — "FAITHFUL HEARTS, COMPASSIONATE HANDS"                 -->
+    <!-- =================================================================== -->
+    <section class="faithful-section" id="faithful">
+      <img
+        src="assets/images/watermark-dove.png"
+        alt=""
+        aria-hidden="true"
+        class="section-watermark watermark-dove-right"
+      />
+
+      <div class="shrine-container section-inner">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6">
+            <div class="faithful-content">
+              <h2 class="section-heading has-accent">
+                Faithful Hearts,<br />Compassionate Hands
+              </h2>
+              <p class="faithful-lead">
+                Every prayer offered and every gift shared helps sustain sacred worship,
+                care for the vulnerable, and nurture future generations in faith.
+              </p>
+
+              <div class="faithful-quote-box">
+                <span class="quote-ref">Psalm 23:1</span>
+                <span class="quote-sep" aria-hidden="true"></span>
+                <span class="quote-tag">Daily Reflection</span>
+              </div>
+
+              <p class="faithful-body">
+                The Lord is my shepherd; I shall not want. He makes me lie down in green
+                pastures and leads me beside still waters, restoring my soul along paths
+                of righteousness and steadfast love.
+              </p>
+
+              <a href="#footer" class="faithful-link">
+                <img src="assets/images/icon-heart.png" alt="" class="ui-icon" />
+                <span>Make a Donation</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="faithful-circle-wrap">
+              <div class="faithful-circle-img">
+                <img src="assets/images/faithful-bible.png" alt="Holy Bible and wooden rosary" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. SECTION — "UNLEASH YOUR POTENTIAL OF ABOUT US"                   -->
+    <!-- =================================================================== -->
+    <section class="about-section" id="about">
+      <img
+        src="assets/images/watermark-window.png"
+        alt=""
+        aria-hidden="true"
+        class="section-watermark watermark-window-left"
+      />
+
+      <div class="shrine-container section-inner">
+        <!-- Top Row: Chapel Image Left / Heading Right -->
+        <div class="row align-items-center g-4 about-top-row">
+          <div class="col-lg-6">
+            <div class="about-img-chapel">
+              <img src="assets/images/about-chapel.png" alt="Historic stone chapel" />
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="about-heading-col">
+              <h2 class="section-heading has-accent">
+                Unleash Your Potential<br />Of About Us
+              </h2>
+              <p>
+                Founded to unite prayerful tradition with warm parish fellowship, Shrine
+                guides families and individuals toward deeper understanding, grace, and
+                purpose through the sacraments and sacred scripture.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Row: Copy + CTA Left / Chalice Image Right -->
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6 order-2 order-lg-1">
+            <div class="about-bottom-copy">
+              <p>
+                From solemn Sunday liturgy and quiet weekday confession to vibrant youth
+                retreats and community charities, our doors remain open to every pilgrim
+                and neighbor searching for a spiritual home.
+              </p>
+              <a href="#mission" class="btn-shrine-dark">Read More</a>
+            </div>
+          </div>
+          <div class="col-lg-6 order-1 order-lg-2">
+            <div class="about-img-chalice">
+              <img src="assets/images/about-chalice.png" alt="Golden communion chalice and host" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. SECTION — "YOUR INTRODUCTION TO OUR MISSION"                     -->
+    <!-- =================================================================== -->
+    <section class="mission-section" id="mission">
+      <img
+        src="assets/images/watermark-chalice.png"
+        alt=""
+        aria-hidden="true"
+        class="section-watermark watermark-tilt-right"
+      />
+
+      <div class="shrine-container section-inner">
+        <div class="section-header-split">
+          <h2 class="section-heading">
+            Your Introduction To<br />Our Mission
+          </h2>
+          <p class="section-header-desc">
+            Guided by the Gospel, our four pillars shape every gathering, ministry,
+            and act of service across our parish community.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6">
+            <article class="mission-card active" tabindex="0">
+              <div class="mission-icon">
+                <img src="assets/images/icon-mission-community.png" alt="" class="ui-icon" />
+              </div>
+              <h4 class="mission-title">Community</h4>
+              <p class="mission-desc">
+                Building warm fellowship where every family and newcomer feels deeply welcomed.
+              </p>
+              <span class="mission-link">
+                <span class="link-label">Learn More</span>
+                <img src="assets/images/icon-arrow-right.png" alt="" class="ui-icon ui-icon-arrow" />
+              </span>
+            </article>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <article class="mission-card" tabindex="0">
+              <div class="mission-icon">
+                <img src="assets/images/icon-mission-worship.png" alt="" class="ui-icon" />
+              </div>
+              <h4 class="mission-title">Worship</h4>
+              <p class="mission-desc">
+                Reverent celebration of the Eucharist, sacred music, and timeless liturgy.
+              </p>
+              <span class="mission-link">
+                <span class="link-label">Learn More</span>
+                <img src="assets/images/icon-arrow-right.png" alt="" class="ui-icon ui-icon-arrow" />
+              </span>
+            </article>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <article class="mission-card" tabindex="0">
+              <div class="mission-icon">
+                <img src="assets/images/icon-mission-generosity.png" alt="" class="ui-icon" />
+              </div>
+              <h4 class="mission-title">Generosity</h4>
+              <p class="mission-desc">
+                Sharing compassion and practical support with neighbors in times of need.
+              </p>
+              <span class="mission-link">
+                <span class="link-label">Learn More</span>
+                <img src="assets/images/icon-arrow-right.png" alt="" class="ui-icon ui-icon-arrow" />
+              </span>
+            </article>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <article class="mission-card" tabindex="0">
+              <div class="mission-icon">
+                <img src="assets/images/icon-mission-guidance.png" alt="" class="ui-icon" />
+              </div>
+              <h4 class="mission-title">Guidance</h4>
+              <p class="mission-desc">
+                Spiritual formation, catechesis, and Bible study for every stage of life.
+              </p>
+              <span class="mission-link">
+                <span class="link-label">Learn More</span>
+                <img src="assets/images/icon-arrow-right.png" alt="" class="ui-icon ui-icon-arrow" />
+              </span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. SECTION — "GROWING STRONGER IN GOD'S OUR WORK"                   -->
+    <!-- =================================================================== -->
+    <section class="work-section" id="work">
+      <img
+        src="assets/images/watermark-arch.png"
+        alt=""
+        aria-hidden="true"
+        class="section-watermark watermark-pillar-left"
+      />
+
+      <div class="shrine-container section-inner">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-5">
+            <div class="work-content">
+              <h2 class="section-heading has-accent">
+                Growing Stronger In<br />God's Our Work
+              </h2>
+              <p class="work-intro">
+                Together we nurture quiet devotion, faithful study, and joyful service
+                that strengthens every home throughout our neighborhood.
+              </p>
+
+              <ul class="work-checklist">
+                <li>
+                  <img src="assets/images/icon-check.png" alt="" class="ui-icon" />
+                  <span>Weekly prayer groups and scripture circles</span>
+                </li>
+                <li>
+                  <img src="assets/images/icon-check.png" alt="" class="ui-icon" />
+                  <span>Youth fellowship and family retreats</span>
+                </li>
+                <li>
+                  <img src="assets/images/icon-check.png" alt="" class="ui-icon" />
+                  <span>Volunteer outreach and charity missions</span>
+                </li>
+              </ul>
+
+              <a href="#events" class="btn-shrine-dark btn-rounded">Learn More</a>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="work-images-stagger">
+              <div class="work-img-small">
+                <img src="assets/images/work-rosary.png" alt="Hands holding wooden rosary beads" />
+              </div>
+              <div class="work-img-tall">
+                <img src="assets/images/work-praying.png" alt="Woman praying quietly in sunlight" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Centered Decorative Crest Watermark -->
+    <div class="section-crest-divider" aria-hidden="true">
+      <img src="assets/images/watermark-crown.png" alt="" />
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 8. SECTION — "FEEL GOD CLOSER TO YOUR MEMBERS" (CLERGY / TEAM)      -->
+    <!-- =================================================================== -->
+    <section class="members-section" id="members">
+      <div class="shrine-container">
+        <div class="section-header-split">
+          <h2 class="section-heading">
+            Feel God Closer To<br />Your Members
+          </h2>
+          <p class="section-header-desc">
+            Meet our dedicated clergy and pastoral shepherds committed to guiding,
+            teaching, and praying alongside every member of our church.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6 col-6">
+            <div class="member-card">
+              <div class="member-avatar">
+                <img src="assets/images/clergy-1.png" alt="Bishop Thomas Miller" />
+              </div>
+              <div class="member-meta-row">
+                <button type="button" class="member-share-btn" aria-label="Connect with Bishop Thomas Miller">
+                  <img src="assets/images/icon-plus.png" alt="" class="ui-icon" />
+                </button>
+                <div>
+                  <h5 class="member-name">Thomas Miller</h5>
+                  <p class="member-role">Senior Bishop</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 col-6">
+            <div class="member-card">
+              <div class="member-avatar">
+                <img src="assets/images/clergy-2.png" alt="Father Daniel Brooks" />
+              </div>
+              <div class="member-meta-row">
+                <button type="button" class="member-share-btn" aria-label="Connect with Father Daniel Brooks">
+                  <img src="assets/images/icon-plus.png" alt="" class="ui-icon" />
+                </button>
+                <div>
+                  <h5 class="member-name">Daniel Brooks</h5>
+                  <p class="member-role">Parish Priest</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 col-6">
+            <div class="member-card">
+              <div class="member-avatar">
+                <img src="assets/images/clergy-3.png" alt="Bishop Edward Vance" />
+              </div>
+              <div class="member-meta-row">
+                <button type="button" class="member-share-btn active" aria-label="Connect with Bishop Edward Vance">
+                  <img src="assets/images/icon-plus.png" alt="" class="ui-icon" />
+                </button>
+                <div>
+                  <h5 class="member-name">Edward Vance</h5>
+                  <p class="member-role">Pastoral Director</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 col-6">
+            <div class="member-card">
+              <div class="member-avatar">
+                <img src="assets/images/clergy-4.png" alt="Father Michael Chen" />
+              </div>
+              <div class="member-meta-row">
+                <button type="button" class="member-share-btn" aria-label="Connect with Father Michael Chen">
+                  <img src="assets/images/icon-plus.png" alt="" class="ui-icon" />
+                </button>
+                <div>
+                  <h5 class="member-name">Michael Chen</h5>
+                  <p class="member-role">Youth Chaplain</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="members-cta-line">
+          <a href="#footer" class="btn-shrine-dark">View All Team</a>
+        </div>
+
+        <div class="members-bottom-watermark" aria-hidden="true">
+          <img src="assets/images/watermark-floral.png" alt="" />
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 9. SECTION — "SEE OUR ALL EVENTS"                                   -->
+    <!-- =================================================================== -->
+    <section class="events-section" id="events">
+      <div class="shrine-container events-track-wrap">
+        <div class="section-header-split">
+          <h2 class="section-heading has-accent">
+            See Our All<br />Events
+          </h2>
+          <p class="section-header-desc">
+            Join upcoming liturgical celebrations, prayer evenings, and charity
+            gatherings hosted throughout the season.
+          </p>
+        </div>
+
+        <!-- Visible Events Pair (matching Figma layout) -->
+        <div class="row g-4 events-slide-group is-active">
+          <div class="col-lg-6">
+            <article class="event-card">
+              <div class="event-img">
+                <img src="assets/images/event-priest.png" alt="Priest celebrating Holy Mass" />
+              </div>
+              <div class="event-body">
+                <div class="event-meta">
+                  <span><img src="assets/images/icon-calendar.png" alt="" class="ui-icon" /> May 23, 2026 • 10:00 AM</span>
+                  <span><img src="assets/images/icon-location.png" alt="" class="ui-icon" /> Main Sanctuary, Shrine Hall</span>
+                </div>
+                <h4 class="event-title">Solemn Feast of Pentecost Celebration</h4>
+                <p class="event-excerpt">
+                  Gather with our entire congregation for sacred choir hymns, Holy Mass,
+                  and community fellowship afterward.
+                </p>
+                <a href="#footer" class="btn-shrine-dark btn-sm">See More</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-lg-6">
+            <article class="event-card">
+              <div class="event-img">
+                <img src="assets/images/event-bible.png" alt="Open Bible study evening" />
+              </div>
+              <div class="event-body">
+                <div class="event-meta">
+                  <span><img src="assets/images/icon-calendar.png" alt="" class="ui-icon" /> May 29, 2026 • 06:30 PM</span>
+                  <span><img src="assets/images/icon-location.png" alt="" class="ui-icon" /> St. Clare Reading Room</span>
+                </div>
+                <h4 class="event-title">The Psalms of Hope &amp; Evening Study</h4>
+                <p class="event-excerpt">
+                  A welcoming mid-week gathering exploring scripture reflections, quiet
+                  meditation, and group prayer.
+                </p>
+                <a href="#footer" class="btn-shrine-dark btn-sm">See More</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Pagination Indicator Dots (matching Figma design) -->
+        <div class="events-dots" aria-hidden="true">
+          <span class="event-dot active"></span>
+          <span class="event-dot"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 10. SECTION — "OUR LATEST ARTICLES" + NEWSLETTER BOX                -->
+    <!-- =================================================================== -->
+    <section class="articles-section" id="articles">
+      <img
+        src="assets/images/watermark-card-left.png"
+        alt=""
+        aria-hidden="true"
+        class="section-watermark watermark-card-left"
+      />
+      <img
+        src="assets/images/watermark-card-right.png"
+        alt=""
+        aria-hidden="true"
+        class="section-watermark watermark-card-right"
+      />
+
+      <div class="shrine-container section-inner">
+        <div class="section-header-split">
+          <h2 class="section-heading">
+            Our Latest<br />Articles
+          </h2>
+          <p class="section-header-desc">
+            Read pastoral reflections, sacred history essays, and stories of faith
+            and compassion from inside our community.
+          </p>
+        </div>
+
+        <!-- Featured Row: Wide Image with Floating White Box + Subscribe Box -->
+        <div class="row g-4 articles-featured-row">
+          <div class="col-lg-7">
+            <article class="featured-article-card">
+              <img src="assets/images/article-featured.png" alt="Warm wooden church sanctuary interior" />
+              <div class="featured-overlay-box">
+                <span class="article-date">May 18, 2026</span>
+                <h4>Finding Your Way in God's Peace Today</h4>
+                <p>
+                  Practical reflections on quiet daily prayer, gratitude, and resting
+                  your spirit amidst life's busy seasons.
+                </p>
+                <a href="#articles" class="read-more-link">
+                  <span>Read More</span>
+                  <img src="assets/images/icon-arrow-right.png" alt="" class="ui-icon ui-icon-arrow" />
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="subscribe-card">
+              <h4>Subscribe to Latest</h4>
+              <p class="subscribe-desc">
+                Receive weekly reflections, parish announcements, and upcoming Mass
+                schedules straight to your inbox.
+              </p>
+              <form class="subscribe-form" id="articleSubscribeForm">
+                <input
+                  type="email"
+                  class="subscribe-input"
+                  placeholder="Enter your email address"
+                  required
+                />
+                <button type="submit" class="btn-shrine-dark btn-sm">Subscribe</button>
+                <label class="subscribe-note">
+                  <input type="checkbox" required />
+                  <span>I agree to receive weekly parish news and updates.</span>
+                </label>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Column Article Cards -->
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <article class="article-card">
+              <div class="article-thumb">
+                <img src="assets/images/article-church-1.png" alt="Historic wooden country church" />
+              </div>
+              <h4 class="article-title">Places to Visit at Our Church</h4>
+              <p class="article-excerpt">
+                Discover our quiet side chapels, stained-glass sanctuary, and historic
+                bell tower open to visitors daily.
+              </p>
+              <div class="article-author">
+                <img src="assets/images/clergy-1.png" alt="Thomas Miller" />
+                <span>Thomas Miller</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <article class="article-card">
+              <div class="article-thumb">
+                <img src="assets/images/article-church-2.png" alt="Snowy valley chapel with red steeple" />
+              </div>
+              <h4 class="article-title">Places to Visit at Our Church</h4>
+              <p class="article-excerpt">
+                A winter reflection on stillness, sacred architecture, and finding
+                warmth through shared Sunday worship.
+              </p>
+              <div class="article-author">
+                <img src="assets/images/clergy-2.png" alt="Daniel Brooks" />
+                <span>Daniel Brooks</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <article class="article-card">
+              <div class="article-thumb">
+                <img src="assets/images/article-church-3.png" alt="White coastal chapel by the sea" />
+              </div>
+              <h4 class="article-title">Places to Visit at Our Church</h4>
+              <p class="article-excerpt">
+                Stories from coastal parishes uniting simple beauty, enduring faith,
+                and generous hospitality for travelers.
+              </p>
+              <div class="article-author">
+                <img src="assets/images/clergy-4.png" alt="Michael Chen" />
+                <span>Michael Chen</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="articles-pagination" aria-label="Articles pagination">
+          <button type="button" class="page-btn active">1</button>
+          <button type="button" class="page-btn">2</button>
+          <button type="button" class="page-btn" aria-label="Next page">
+            <img src="assets/images/icon-chevron-right.png" alt="" class="ui-icon" />
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 11. FOOTER                                                            -->
+  <!-- ===================================================================== -->
+  <footer class="site-footer" id="footer">
+    <img
+      src="assets/images/footer-cross.png"
+      alt=""
+      aria-hidden="true"
+      class="footer-cross-watermark"
+    />
+
+    <div class="shrine-container">
+      <!-- Footer Top Row -->
+      <div class="footer-top">
+        <a href="#top" class="brand-logo" aria-label="Shrine Home">
+          <span class="brand-mark">
+            <img src="assets/images/icon-brand-mark.png" alt="" class="ui-icon" />
+          </span>
+          <span class="brand-text">Shrine</span>
+        </a>
+        <p class="footer-top-text">
+          A welcoming parish dedicated to reverent worship, faithful fellowship,
+          and compassionate service to neighbors near and far.
+        </p>
+      </div>
+
+      <!-- Footer Main Columns -->
+      <div class="row g-4 footer-main">
+        <div class="col-lg-2 col-md-4 col-6">
+          <h5 class="footer-col-title">Quick Links</h5>
+          <ul class="footer-links">
+            <li><a href="#top">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#articles">Articles</a></li>
+            <li><a href="#footer">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-4 col-6">
+          <h5 class="footer-col-title">Ministries</h5>
+          <ul class="footer-links">
+            <li><a href="#mission">Worship</a></li>
+            <li><a href="#mission">Youth Group</a></li>
+            <li><a href="#work">Outreach</a></li>
+            <li><a href="#members">Clergy</a></li>
+            <li><a href="#callout">Donate</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-12">
+          <h5 class="footer-col-title">Contact</h5>
+          <ul class="footer-links">
+            <li><span>+1 (555) 234-5678</span></li>
+            <li><a href="mailto:hello@shrinechurch.org">hello@shrinechurch.org</a></li>
+            <li><span>142 Cathedral Avenue, New York, NY</span></li>
+            <li><span>Sun Mass: 9:00 AM &amp; 11:00 AM</span></li>
+            <li><span>Daily Prayer: 7:30 AM</span></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-5 col-md-12">
+          <h5 class="footer-col-title">Subscribe Newsletter</h5>
+          <p class="footer-newsletter-desc">
+            Sign up for our weekly parish letter, sermon notes, and event reminders.
+          </p>
+          <form class="subscribe-form" id="footerSubscribeForm">
+            <input
+              type="email"
+              class="footer-newsletter-input"
+              placeholder="Your email address"
+              required
+            />
+            <button type="submit" class="btn-shrine-crimson">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Footer Bottom Bar -->
+      <div class="footer-bottom">
+        <p>Copyright &copy; 2026 Shrine. All Rights Reserved.</p>
+        <div class="footer-socials" aria-label="Social media links">
+          <a href="#" aria-label="Facebook"><img src="assets/images/icon-facebook.png" alt="Facebook" class="ui-icon" /></a>
+          <a href="#" aria-label="Twitter"><img src="assets/images/icon-twitter.png" alt="Twitter" class="ui-icon" /></a>
+          <a href="#" aria-label="Instagram"><img src="assets/images/icon-instagram.png" alt="Instagram" class="ui-icon" /></a>
+          <a href="#" aria-label="YouTube"><img src="assets/images/icon-youtube.png" alt="YouTube" class="ui-icon" /></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+// =============================================================================
+// main.scss
+// Single entry point importing strictly the 3 required partials:
+// 1. _variables.scss
+// 2. _default.scss
+// 3. _sections.scss
+// =============================================================================
+
+@import 'variables';
+@import 'default';
+@import 'sections';

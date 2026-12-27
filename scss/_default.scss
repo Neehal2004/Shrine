@@ -1,0 +1,325 @@
+// =============================================================================
+// _default.scss
+// Base resets, typography defaults, containers, headings, and button primitives.
+// =============================================================================
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  overflow-x: clip;
+
+  @include tablet {
+    font-size: 14px;
+  }
+
+  @include mobile {
+    font-size: 13px;
+  }
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: $font-body;
+  font-size: $fs-body;
+  font-weight: $fw-regular;
+  line-height: $lh-body;
+  color: $color-subtitle;
+  background-color: $color-white;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: $transition-base;
+
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+button,
+input {
+  font-family: $font-body;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// -----------------------------------------------------------------------------
+// Typography Hierarchy (Exact 02 Typography Specification)
+// -----------------------------------------------------------------------------
+h1,
+.h1 {
+  margin: 0;
+  font-family: $font-heading;
+  font-size: 3.125rem;
+  font-weight: $fw-medium;
+  line-height: 1.2;
+  color: $color-black;
+}
+
+h2,
+.h2 {
+  margin: 0;
+  font-family: $font-heading;
+  font-size: 3.125rem;
+  font-weight: $fw-regular;
+  font-style: italic;
+  line-height: 1.2;
+  color: $color-black;
+}
+
+h3,
+.h3 {
+  margin: 0;
+  font-family: $font-heading;
+  font-size: 3.125rem;
+  font-weight: $fw-regular;
+  line-height: 1.2;
+  color: $color-black;
+}
+
+h4,
+.h4 {
+  margin: 0;
+  font-family: $font-heading;
+  font-size: 1.75rem;
+  font-weight: $fw-medium;
+  line-height: 1.35;
+  color: $color-black;
+}
+
+.subtitle-01 {
+  font-family: $font-body;
+  font-size: $fs-subtitle;
+  font-weight: $fw-semibold;
+  line-height: $lh-subtitle;
+  color: $color-black;
+}
+
+.body-text-01 {
+  font-family: $font-body;
+  font-size: $fs-body;
+  font-weight: $fw-regular;
+  line-height: $lh-body;
+  color: $color-body-text;
+}
+
+.header-01 {
+  font-family: $font-body;
+  font-size: $fs-header;
+  font-weight: $fw-semibold;
+  line-height: $lh-header;
+  color: $color-black;
+}
+
+p {
+  margin: 0 0 16px;
+  font-family: $font-body;
+  font-size: $fs-body;
+  font-weight: $fw-regular;
+  line-height: $lh-body;
+  color: $color-body-readable;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Layout Container Override (Aligns with Figma 1170px Content Column)
+// -----------------------------------------------------------------------------
+.shrine-container {
+  width: 100%;
+  max-width: $container-max;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+// -----------------------------------------------------------------------------
+// Section Headings (Exact Vertical Crimson Accent Bar Pattern)
+// -----------------------------------------------------------------------------
+.section-heading {
+  font-family: $font-heading;
+  font-size: 2.5rem;
+  font-weight: $fw-medium;
+  line-height: 1.25;
+  color: $color-black;
+  margin: 0 0 1.125rem;
+  position: relative;
+  overflow-wrap: break-word;
+
+  &.has-accent {
+    padding-left: 1.25rem;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.5rem;
+      bottom: 0.5rem;
+      width: 2px;
+      background-color: $color-primary;
+    }
+  }
+}
+
+.section-header-split {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+  margin-bottom: 3rem;
+
+  @include tablet {
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 2.25rem;
+  }
+
+  @include mobile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .section-heading {
+    margin-bottom: 0;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 28.75rem;
+
+    @include mobile {
+      max-width: 100%;
+    }
+  }
+
+  .section-header-desc {
+    flex: 1 1 16rem;
+    min-width: 0;
+    max-width: 25rem;
+    font-size: 0.875rem;
+    line-height: 1.75;
+    color: $color-body-readable;
+
+    @include tablet {
+      max-width: 100%;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Buttons (Exact Dark Charcoal & Crimson Flat Geometry)
+// -----------------------------------------------------------------------------
+.btn-shrine-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  text-align: center;
+  padding: 13px 34px;
+  background-color: $color-cta-dark;
+  color: $color-white;
+  font-family: $font-body;
+  font-size: 12px;
+  font-weight: $fw-semibold;
+  letter-spacing: 0.04em;
+  border: 1px solid $color-cta-dark;
+  border-radius: $radius-xs;
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover,
+  &:focus {
+    background-color: $color-primary;
+    border-color: $color-primary;
+    color: $color-white;
+  }
+
+  &.btn-rounded {
+    border-radius: $radius-sm;
+  }
+
+  &.btn-sm {
+    padding: 10px 26px;
+    font-size: 11px;
+  }
+}
+
+.btn-shrine-crimson {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  text-align: center;
+  padding: 12px 30px;
+  background-color: $color-primary;
+  color: $color-white;
+  font-family: $font-body;
+  font-size: 12px;
+  font-weight: $fw-semibold;
+  letter-spacing: 0.04em;
+  border: 1px solid $color-primary;
+  border-radius: $radius-xs;
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover,
+  &:focus {
+    background-color: $color-primary-dark;
+    border-color: $color-primary-dark;
+    color: $color-white;
+  }
+}
+
+// Decorative faint background watermark utility
+.section-watermark {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  opacity: 0.22;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.section-inner {
+  position: relative;
+  z-index: 1;
+}
+
+// Placeholders cleanly styled if user hasn't dropped images yet
+img[src] {
+  object-fit: cover;
+}
+
+// Image-based UI icons (replaces Bootstrap Icons font)
+.ui-icon {
+  display: inline-block;
+  object-fit: contain !important;
+  flex-shrink: 0;
+}
